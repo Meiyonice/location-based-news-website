@@ -1,0 +1,399 @@
+.dark {
+  background: linear-gradient(180deg, #020617, #0f172a);
+}
+
+.dark .main-content {
+  background: radial-gradient(circle at top, #0f172a, #020617);
+}
+
+.dark .sidebar {
+  background: #0f172a !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dark .sidebar .logo { color: #f1f5f9; }
+
+.dark .sidebar nav a,
+.dark .sidebar button { color: #cbd5e1; }
+
+.dark .sidebar nav a.active,
+.dark .sidebar button.active {
+  background: #172554;
+  color: white;
+}
+
+.dark .sidebar nav a:hover,
+.dark .sidebar button:hover {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+.dark .category-item {
+  color: #cbd5e1;
+}
+.dark .category-item span,
+.dark .sidebar-categories h4 { color: #94a3b8; }
+
+.dark .category-item:hover {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+.dark .category-item.active {
+  background: #172554;
+  color: white;
+}
+
+html.dark .topbar {
+  background: rgba(5, 10, 25, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.dark .location-btn {
+  background: #1e293b;
+  color: white;
+}
+
+.dark .location-text { color: white; }
+
+.dark .theme-btn,
+.dark .icon-btn,
+.dark .profile {
+  background: #1e293b;
+  color: white;
+}
+
+.dark .profile span { color: white; }
+
+.dark .weather-extra strong { color: #e2e8f0; }
+
+.dark .icon-btn svg,
+.dark .theme-btn svg {
+  color: white;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.dark .search-box { background: #1e293b; }
+.dark .search-box input { color: white; }
+.dark .search-box svg { color: #94a3b8; }
+
+.dark .topbar button {
+  background: #1e293b;
+  color: white;
+}
+
+.dark input { color: white; }
+
+.dark .location-btn { background: #1e293b; color: #e2e8f0; }
+
+.dark .weather-card,
+.dark .news-card,
+.dark .category-box,
+.dark .profile,
+.dark .icon-btn,
+.dark .theme-btn,
+.dark .stat-card {
+  background: #1e293b;
+}
+
+.dark .incident-card { background: #1e293b; border-color: rgba(255,255,255,0.06); }
+.dark .incident-content h3 { color: #e2e8f0; }
+
+.dark .heatmap-selection-card { background: #1e293b; border-color: #334155; }
+.dark .heatmap-selection-content h4 { color: #e2e8f0; }
+.dark .heatmap-selection-content p { color: #94a3b8; }
+.dark .heatmap-selection-idle .heatmap-selection-card { background: #1e293b; border-color: #334155; }
+.dark .heatmap-selection-success .heatmap-selection-card { background: rgba(34,197,94,0.08); border-color: rgba(34,197,94,0.25); }
+.dark .heatmap-selection-error .heatmap-selection-card { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.25); }
+.dark .heatmap-selection-loading .heatmap-selection-card { background: rgba(59,130,246,0.08); border-color: rgba(59,130,246,0.25); }
+
+.dark .heatmap-status p { color: #94a3b8; }
+
+.dark .weather-top h3,
+.dark .weather-temp,
+.dark .weather-extra h4 { color: white; }
+
+.dark .weather-status,
+.dark .weather-date,
+.dark .weather-extra span { color: #94a3b8; }
+
+.dark .weather-extra div { background: rgba(255, 255, 255, 0.08); }
+.dark .weather-icon { color: #3b82f6; }
+
+.dark .news-content h3,
+.dark .category-box h3,
+.dark .weather-temp,
+.dark h1,
+.dark h2,
+.dark h3 { color: white; }
+
+.dark .news-footer span { color: #94a3b8; }
+.dark .news-source { color: #64748b; }
+.dark .news-date { color: #64748b; }
+.dark .news-bookmark-btn { background: #1e293b; }
+.dark .news-bookmark { color: #94a3b8; }
+.dark .news-bookmark-btn:hover { background: #2563eb; }
+.dark .trend-bookmark-btn { background: #334155; }
+.dark .trend-bookmark { color: #94a3b8; }
+.dark .trend-bookmark-btn:hover { background: #2563eb; }
+.dark .trend-footer-left .news-source,
+.dark .trend-footer-left .news-date { color: #94a3b8; }
+.dark .news-loading { color: #94a3b8; }
+.dark .trending-card { background: #1e293b; }
+.dark .trending-header h3 { color: white; }
+.dark .trending-card li { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.dark .trending-card li p { color: white; }
+.dark .trend-number { background: #2563eb; color: white; }
+
+.dark .filters button { background: #1e293b; color: #cbd5e1; }
+
+.dark .filters button:hover { background: #334155; }
+
+.dark .filters .active-filter { color: white; }
+.dark .filters .active-filter[data-category="all"] { background: #2563eb; }
+.dark .filters .active-filter[data-category="nation"] { background: #2563eb; }
+.dark .filters .active-filter[data-category="community"] { background: #0891b2; }
+.dark .filters .active-filter[data-category="crime"] { background: #dc2626; }
+.dark .filters .active-filter[data-category="education"] { background: #d97706; }
+.dark .filters .active-filter[data-category="sports"] { background: #16a34a; }
+.dark .filters .active-filter[data-category="entertainment"] { background: #db2777; }
+.dark .filters .active-filter[data-category="business"] { background: #0d9488; }
+.dark .filters .active-filter[data-category="lifestyle"] { background: #ea580c; }
+.dark .filters .active-filter[data-category="more"] { background: #64748b; }
+
+.dark .page-arrow,
+.dark .page-indicator {
+  background: #1e293b;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dark .page-arrow:hover {
+  background: #2563eb;
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+.dark .page-arrow:disabled {
+  background: #0f172a;
+  color: #64748b;
+  opacity: 1;
+}
+
+.dark .page-arrow:disabled:hover {
+  background: #0f172a;
+  color: #64748b;
+  border-color: rgba(255, 255, 255, 0.06);
+  transform: none;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.dark .current-page { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+
+.dark .map-wrapper {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 28px;
+}
+
+.dark .map-header h2 { color: white; }
+.dark .map-header p { color: #94a3b8; }
+
+.dark .map-live-badge {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.dark .map-topbar { background: #1e293b; border-color: rgba(255,255,255,0.06); }
+.dark .map-topbar h2 { color: white; }
+.dark .map-topbar p { color: #94a3b8; }
+
+.dark .live-badge { background: rgba(22, 163, 74, 0.2); color: #4ade80; }
+
+.dark .live-stat-card {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dark .live-stat-card h3 { color: white; }
+.dark .live-stat-card p { color: #94a3b8; }
+.dark .live-stat-card:hover { box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35); }
+
+.dark .trend-hot {
+  background: rgba(37, 99, 235, 0.18);
+  color: #60a5fa;
+  border-color: rgba(96, 165, 250, 0.25);
+}
+.dark .trend-live {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.25);
+}
+.dark .trend-events {
+  background: rgba(168, 85, 247, 0.18);
+  color: #c084fc;
+  border-color: rgba(192, 132, 252, 0.25);
+}
+.dark .trend-alert {
+  background: rgba(239, 68, 68, 0.18);
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.25);
+}
+.dark .trend-edu {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.25);
+}
+.dark .trend-community {
+  background: rgba(6, 182, 212, 0.18);
+  color: #22d3ee;
+  border-color: rgba(34, 211, 238, 0.25);
+}
+
+.dark .trending-page-header h2 { color: white; }
+.dark .trending-page-header p { color: #94a3b8; }
+
+.dark .trending-page-card {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.dark .trending-page-content { background: #1e293b; }
+.dark .trending-page-content h3 { color: white; }
+.dark .trending-page-content p { color: #94a3b8; }
+.dark .trending-page-content .trending-date { color: #64748b; }
+
+.dark .trend-category {
+  background: #2563eb;
+  color: white;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+}
+
+.dark .trend-rank { background: linear-gradient(135deg, #2563eb, #3b82f6); color: white; }
+
+.dark .leaflet-control-zoom a {
+  background: #1e293b !important;
+  color: white !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.dark .leaflet-control-zoom a:hover {
+  background: #2563eb !important;
+  color: white !important;
+}
+
+.dark .leaflet-control-zoom-in { border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important; }
+.dark .leaflet-control-zoom { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important; }
+
+.dark .nation-header,
+.dark .sports-header,
+.dark .crime-header,
+.dark .education-header,
+.dark .community-header,
+.dark .entertainment-header,
+.dark .business-header,
+.dark .lifestyle-header,
+.dark .more-header {
+  background: #1e293b;
+}
+
+.dark .nation-header h1,
+.dark .sports-header h1,
+.dark .crime-header h1,
+.dark .education-header h1,
+.dark .community-header h1,
+.dark .entertainment-header h1,
+.dark .business-header h1,
+.dark .lifestyle-header h1,
+.dark .more-header h1 { color: white; }
+
+.dark .nation-header p,
+.dark .sports-header p,
+.dark .crime-header p,
+.dark .education-header p,
+.dark .community-header p,
+.dark .entertainment-header p,
+.dark .business-header p,
+.dark .lifestyle-header p,
+.dark .more-header p { color: #cbd5e1; }
+
+.dark .favorite-card,
+.dark .favorites-empty {
+  background: linear-gradient(180deg, #1e293b, #172033);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dark .favorite-content h3,
+.dark .favorites-empty h2 { color: white; }
+
+.dark .favorite-content p,
+.dark .favorites-empty p,
+.dark .favorite-footer .news-source,
+.dark .favorite-footer .news-date { color: #94a3b8; }
+
+.dark .saved-card,
+.dark .saved-empty {
+  background: linear-gradient(180deg, #1e293b, #172033);
+}
+
+.dark .saved-footer span,
+.dark .saved-content p,
+.dark .saved-empty p { color: #94a3b8; }
+
+.dark .saved-empty h2,
+.dark .saved-content h3 { color: white; }
+.dark .fav-news-title { color: #e2e8f0; }
+.dark .fav-news-item { border-bottom-color: #334155; }
+.dark .sort-toggle {
+  background: #1e293b;
+  border-color: #334155;
+  color: #94a3b8;
+}
+.dark .sort-toggle:hover {
+  border-color: #3b82f6;
+  color: #60a5fa;
+  background: #1e3a5f;
+}
+
+.dark .multimedia-card { background: #1e293b; }
+.dark .multimedia-content h3 { color: white; }
+.dark .multimedia-content p,
+.dark .multimedia-footer span { color: #94a3b8; }
+.dark .multimedia-video-section { background: linear-gradient(135deg, #1e293b, #0f172a); }
+.dark .multimedia-video-header h2 { color: #f1f5f9; }
+.dark .multimedia-video-desc { color: #94a3b8; }
+
+html.dark {
+  scrollbar-color: rgba(71, 85, 105, 0.85) #0b1220;
+}
+
+html.dark::-webkit-scrollbar-track { background: #0b1220; }
+
+html.dark::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(71,85,105,0.85), rgba(51,65,85,0.85));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+html.dark::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(96,165,250,0.95), rgba(37,99,235,0.95));
+  background-clip: padding-box;
+}
+
+html.dark::-webkit-scrollbar-corner { background: #0b1220; }
+
+.dark .trending-card::-webkit-scrollbar-thumb,
+.dark .sidebar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(71,85,105,0.75), rgba(51,65,85,0.75));
+}
+
+.dark .trending-card::-webkit-scrollbar-thumb:hover,
+.dark .sidebar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(96,165,250,0.95), rgba(37,99,235,0.95));
+}

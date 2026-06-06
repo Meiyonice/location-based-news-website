@@ -1,0 +1,58 @@
+@media (max-width: 1300px) {
+  .hero-section { grid-template-columns: 1fr; }
+  .widgets { flex-direction: row; }
+  .weather-card, .trending-card { flex: 1; }
+}
+
+@media (max-width: 1200px) {
+  .news-grid { grid-template-columns: repeat(2, 1fr); }
+  .incident-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1000px) {
+  .sidebar { display: none; }
+  .main-content { margin-left: 0; }
+  .search-box { flex: 1; width: 100%; max-width: none; }
+  .topbar { left: 0; width: 100%; padding-left: 24px; }
+  .api-alert { left: 0; }
+}
+
+@media (max-width: 768px) {
+  .incident-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .widgets { flex-direction: column; }
+  .overlay h1 { font-size: 24px; }
+  .hero-card { min-height: 280px; }
+  .main-content { padding: 16px; }
+  .news-grid { grid-template-columns: 1fr; }
+  .weather-temp { font-size: 48px; }
+  .weather-top h3 { font-size: 26px; }
+  .nation-header, .sports-header, .crime-header,
+  .education-header, .community-header,
+  .entertainment-header, .business-header, .lifestyle-header,
+  .more-header { height: auto; min-height: 160px; padding: 20px; }
+  .nation-header h1, .sports-header h1,
+  .crime-header h1, .education-header h1, .community-header h1,
+  .entertainment-header h1, .business-header h1, .lifestyle-header h1,
+  .more-header h1 { font-size: 32px; }
+  .nation-header-icon, .sports-header-icon,
+  .crime-header-icon, .education-header-icon, .community-header-icon,
+  .entertainment-header-icon, .business-header-icon, .lifestyle-header-icon,
+  .more-header-icon { width: 70px; height: 70px; font-size: 28px; }
+}
+
+@media (max-width: 1400px) {
+  .nation-grid, .sports-grid, .crime-grid,
+  .education-grid, .community-grid,
+  .entertainment-grid, .business-grid, .lifestyle-grid,
+  .more-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .nation-grid, .sports-grid, .crime-grid,
+  .education-grid, .community-grid,
+  .entertainment-grid, .business-grid, .lifestyle-grid,
+  .more-grid { grid-template-columns: 1fr; }
+}
