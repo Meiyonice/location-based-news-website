@@ -1,7 +1,7 @@
 # NewsHub: Location-Based News Website
 
 <p align="center">
-  A React-powered news dashboard that delivers location-aware articles, interactive maps, weather data, incident heatmaps, trending analysis, and article bookmarking.
+  A React-powered news dashboard that delivers location-aware articles, interactive maps, weather data, incident heatmaps, trending analysis, bookmarking, and multi-category classification.
 </p>
 
 <p align="center">
@@ -12,16 +12,17 @@
 
 ## Features
 
-- **Location-based news** — search and browse articles by city or region using the topbar search
+- **Location-based news** — search and browse articles by city or region via the topbar search with autocomplete suggestions
 - **Hero headline** — auto-selected top story with category badge
 - **Trending analysis** — articles ranked by keyword frequency and content quality
 - **Weather widget** — live temperature, humidity, wind, and conditions via Open-Meteo
 - **Interactive map** — click any location to fetch local news with reverse geocoding
 - **Incident heatmap** — color-coded risk markers (Low / Medium / High / Critical)
-- **Category filtering** — Nation, Community, Crime, Education, Sports, Entertainment, Business, Lifestyle, More — with keyword-based auto-classification
+- **Category filtering & multi-tag badges** — Nation, Community, Crime, Education, Sports, Entertainment, Business, Lifestyle, More — with keyword-based auto-classification; articles display all matching categories as tags
+- **Strict "More" fallback** — the "More" category only appears when an article matches no specific category; never alongside other tags
 - **NLP entity extraction** — article enrichment using Compromise (places, people, organizations, dates)
 - **Article reader** — fetches full article content via CORS proxies for analysis
-- **Sort & pagination** — newest/oldest toggle with 9-article grid pages
+- **Sort & pagination** — newest/oldest toggle with 9-article grid pages; page state persists per route in sessionStorage
 - **Favorites** — bookmark individual articles with Redux-persisted state
 - **Saved locations** — pre-loaded cities + user-favorited locations for quick switching
 - **Dark mode** — full theme toggle across all components
@@ -64,14 +65,6 @@ npm start
 
 Opens the app at [http://localhost:3000](http://localhost:3000). Hot-reloads on changes.
 
-### 4. Build for production
-
-```bash
-npm build
-```
-
-Outputs optimized files to the `build/` directory.
-
 ---
 
 ## Project Structure
@@ -99,7 +92,7 @@ src/
 ├── hooks/
 │   └── useArticleReader.js         Background article enrichment via Redux thunk
 ├── utils/
-│   ├── categoryFilter.js           Keyword-based + API category matching (312 keywords across 9 categories)
+│   ├── categoryFilter.js           Keyword-based + API category matching (740+ keywords across 9 categories)
 │   ├── trendingScore.js            Keyword frequency scoring + quality ranking
 │   ├── useFilteredNews.js          Search + category filter hook with memoization
 │   ├── location.js                 Geocoding, suggestions, query normalization
@@ -108,9 +101,9 @@ src/
 ├── styles/
 │   ├── base.css                    CSS variables, resets, animations, scrollbar
 │   ├── layout.css                  App shell, sidebar, topbar, search suggestions
-│   ├── components.css              All page/content component styles (1900+ lines)
+│   ├── components.css              All page/content component styles
 │   ├── dark.css                    Dark mode overrides for every component
-│   └── responsive.css              Breakpoints at 1400px, 1300px, 1200px, 1000px, 768px, 700px
+│   └── responsive.css              Breakpoints at 1400px–700px
 ├── assets/
 │   ├── logo.png                    App splash/loading logo
 │   └── profile.png                 Profile avatar
@@ -166,11 +159,12 @@ All APIs are client-side calls with no backend proxy. The news service implement
 
 ## Architecture Notes
 
-- **State flow**: Location change triggers geocoding &rarr; updates Redux `app.location` &rarr; dispatches `fetchNewsByLocation` thunk &rarr; pagination cached per query in `newsApi.js`
+- **State flow**: Location change triggers geocoding → updates Redux `app.location` → dispatches `fetchNewsByLocation` thunk → pagination cached per query in `newsApi.js`
 - **Article enrichment**: Background hook `useArticleReader` enriches articles with full text + NLP entities via CORS proxies, stored in `articleMetadata` slice
 - **Trending**: Computed client-side by extracting title keywords, scoring by frequency + article quality (image, source, description length, recency)
-- **Category classification**: Two-pass approach &mdash; first checks API-provided categories, then falls back to keyword scoring against 312 categorized terms
-- **Pagination**: 9 articles per page; next page is silently pre-fetched and cached when viewing current page
+- **Category classification**: Two-pass approach — first checks API-provided categories via a 58-entry mapping table, then falls back to keyword scoring against 740+ categorized terms. Primary category requires score ≥ 3 with a margin of ≥ 2 over the runner-up to reduce false positives. Articles show all matching categories as badges, sorted by category order. "More" is strictly the fallback and never shown alongside other categories.
+- **Pagination**: 9 articles per grid page. Page state is saved per route in `sessionStorage` — first visit starts at page 1, returning remembers where you left off.
+- **Topbar**: Visible on scroll-up or when the mouse nears the top; hides on scroll-down (but stays open while interacting with the search dropdown).
 
 ---
 
