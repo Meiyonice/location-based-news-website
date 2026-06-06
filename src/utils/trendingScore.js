@@ -25,10 +25,19 @@ function extractKeywords(title) {
 export function computeTrendingScores(articles, topN = 10) {
   if (!Array.isArray(articles) || articles.length === 0) return [];
 
+  const seen = new Set();
+  const deduped = [];
+  for (const item of articles) {
+    const key = (item.url || item.link || "").toLowerCase() + "__" + (item.title || "").toLowerCase().slice(0, 80);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    deduped.push(item);
+  }
+
   const keywordCounts = {};
   const articleKeywords = {};
 
-  articles.forEach((item, i) => {
+  deduped.forEach((item, i) => {
     const keywords = extractKeywords(item.title);
     articleKeywords[i] = keywords;
     keywords.forEach((kw) => {
@@ -41,7 +50,7 @@ export function computeTrendingScores(articles, topN = 10) {
     .slice(0, 10)
     .map(([word]) => word);
 
-  const scored = articles.map((item, i) => {
+  const scored = deduped.map((item, i) => {
     const kwScore = articleKeywords[i]?.reduce((sum, kw) => {
       const rank = sortedKeywords.indexOf(kw);
       return rank >= 0 ? sum + (10 - rank) : sum;
@@ -67,9 +76,9 @@ export function computeTrendingScores(articles, topN = 10) {
 
   const topScored = scored.slice(0, topN);
 
-  if (topScored.length < articles.length && topScored.length < topN) {
+  if (topScored.length < deduped.length && topScored.length < topN) {
     const usedIndexes = new Set(topScored.map((t) => t.index));
-    const remaining = articles
+    const remaining = deduped
       .filter((_, i) => !usedIndexes.has(i))
       .slice(0, topN - topScored.length)
       .map((item) => ({ item, score: 0 }));

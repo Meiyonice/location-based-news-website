@@ -34,19 +34,20 @@ function HomePage() {
     ? "BREAKING"
     : (heroNews ? "TOP STORY" : "RECENT");
 
+  const dedupKey = (item) => {
+    const url = item.url || item.link || "";
+    const title = (item.title || "").toLowerCase().replace(/\s+/g, " ").trim();
+    return url ? `${url}__${title.slice(0, 80)}` : title;
+  };
+
   const gridNews = useMemo(() => {
     const map = new Map();
-    const add = (item) => {
-      if (!item) return;
-      const key = item.url || item.link || item.title;
-      if (key) map.set(key, item);
-    };
     const addIfNew = (item) => {
       if (!item) return;
-      const key = item.url || item.link || item.title;
+      const key = dedupKey(item);
       if (key && !map.has(key)) map.set(key, item);
     };
-    filteredNews.forEach(add);
+    filteredNews.forEach(addIfNew);
     if (currentPage === 1) {
       trendingArticles.filter((item) => matchesCategory(item, category)).forEach(addIfNew);
       if (topStory && matchesCategory(topStory, category)) addIfNew(topStory);

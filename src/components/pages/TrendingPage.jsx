@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { addFavorite, removeFavorite } from "../../store/slices/favoritesSlice";
-import { getDisplayCategory } from "../../utils/categoryFilter";
+import { getDisplayCategories } from "../../utils/categoryFilter";
 import { computeTrendingScores } from "../../utils/trendingScore";
 import { FaBookmark } from "react-icons/fa";
 
@@ -61,7 +61,11 @@ function TrendingPage() {
               />
 
               <div className="trending-page-content">
-                <span className="trend-category">{getDisplayCategory(item)}</span>
+                <div className="trend-categories">
+                  {getDisplayCategories(item).slice(0, 3).map((cat, i) => (
+                    <span key={cat} className={`trend-category${i > 0 ? " trend-category-secondary" : ""}`}>{cat}</span>
+                  ))}
+                </div>
                 <h3>{item.title}</h3>
                 <div className="trend-footer">
                   <div className="trend-footer-left">

@@ -49,7 +49,6 @@ function Topbar() {
   const favoriteLocations = useSelector((state) => state.favorites.favoriteLocations);
   const [hidden, setHidden] = useState(false);
   const lastScrollY = useRef(0);
-  const mouseNearTop = useRef(false);
   const isLocationSaved = favoriteLocations.includes(location);
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -120,6 +119,7 @@ function Topbar() {
   useEffect(() => {
     const handleScroll = () => {
       if (window.__programmaticScroll) return;
+      if (showSuggestions || document.activeElement?.tagName === "INPUT") return;
       const currentY = window.scrollY;
       if (currentY > 120 && currentY > lastScrollY.current) {
         setHidden(true);
@@ -129,11 +129,8 @@ function Topbar() {
       lastScrollY.current = currentY;
     };
     const handleMouseMove = (e) => {
-      mouseNearTop.current = e.clientY < 70;
-      if (mouseNearTop.current) {
+      if (e.clientY < 70) {
         setHidden(false);
-      } else if (window.scrollY > 120) {
-        setHidden(true);
       }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -142,7 +139,7 @@ function Topbar() {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("mousemove", handleMouseMove);
     };
-  }, []);
+  }, [showSuggestions]);
 
   return (
     <header className={`topbar${hidden ? " topbar-hidden" : ""}`}>

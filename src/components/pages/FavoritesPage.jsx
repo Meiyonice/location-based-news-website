@@ -3,16 +3,8 @@ import { useSelector, useDispatch } from "react-redux";
 import { removeFavorite } from "../../store/slices/favoritesSlice";
 import { FaBookmark, FaExternalLinkAlt, FaTrash } from "react-icons/fa";
 import { FaArrowUpWideShort, FaArrowDownWideShort } from "react-icons/fa6";
-import { getDisplayCategory } from "../../utils/categoryFilter";
-
-function sortByDate(arr, order) {
-  if (order === "newest" || arr.length === 0) return arr;
-  return [...arr].sort((a, b) => {
-    const dateA = new Date(a.pubDate || a.publish_date || 0).getTime();
-    const dateB = new Date(b.pubDate || b.publish_date || 0).getTime();
-    return dateA - dateB;
-  });
-}
+import { sortByDate } from "../../utils/format";
+import { getDisplayCategories } from "../../utils/categoryFilter";
 
 function FavoritesPage() {
   const dispatch = useDispatch();
@@ -36,7 +28,6 @@ function FavoritesPage() {
 
       {favorites.length > 0 && (
         <div className="section-header-row">
-          <div></div>
           <button
             className="sort-toggle"
             onClick={() => setSortOrder(sortOrder === "newest" ? "oldest" : "newest")}
@@ -66,7 +57,11 @@ function FavoritesPage() {
                     event.currentTarget.src = "https://placehold.co/600x400?text=No+Image";
                   }}
                 />
-                <span className="favorite-tag">{getDisplayCategory(item)}</span>
+                <span className="favorite-tag">
+                  {getDisplayCategories(item).slice(0, 3).map((cat, i) => (
+                    <span key={cat} className={i > 0 ? "favorite-tag-secondary" : ""}>{cat}</span>
+                  ))}
+                </span>
               </div>
 
               <div className="favorite-content">

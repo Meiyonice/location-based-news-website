@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { enrichArticle } from "../store/slices/articleMetadataSlice";
 
 const CONCURRENCY = 3;
-const PROCESSED_URLS_KEY = "opencode_reader_processed";
+const PROCESSED_URLS_KEY = "newshub_reader_processed";
 
 function getProcessedUrls() {
   try {

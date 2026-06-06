@@ -18,7 +18,7 @@ function TrendingCard({ news }) {
       ) : (
         <ul>
           {items.map(({ item }, index) => (
-            <li key={item.url || item.title || index} onClick={() => window.open(item.url, "_blank")}>
+            <li key={item.url || item.title || index} onClick={() => window.open(item.url || item.link, "_blank")}>
               <span className="trend-number">{index + 1}</span>
               <p>{item.title}</p>
             </li>

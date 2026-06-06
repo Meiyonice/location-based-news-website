@@ -1,9 +1,10 @@
 import { useMemo, useState, useEffect, useRef } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { matchesCategory } from "../../utils/categoryFilter";
 import { FaGlobeAsia, FaFootballBall, FaExclamationTriangle, FaGraduationCap, FaUsers, FaFilm, FaBriefcase, FaHeart, FaEllipsisH } from "react-icons/fa";
 import { FaArrowUpWideShort, FaArrowDownWideShort } from "react-icons/fa6";
+import { sortByDate } from "../../utils/format";
 import NewsCard from "../home/NewsCard";
 import Pagination from "../home/Pagination";
 
@@ -55,33 +56,34 @@ const CATEGORY_CONFIG = {
   },
 };
 
-function sortByDate(arr, order) {
-  if (order === "newest") return arr;
-  return [...arr].sort((a, b) => {
-    const dateA = a.pubDate || a.publish_date || "";
-    const dateB = b.pubDate || b.publish_date || "";
-    return String(dateA).localeCompare(String(dateB));
-  });
-}
-
 function CategoryPage() {
   const { category: rawCategory } = useParams();
+  const location = useLocation();
   const news = useSelector((state) => state.news.articles);
   const [sortOrder, setSortOrder] = useState("newest");
-  const [page, setPage] = useState(1);
   const pageSize = 9;
   const prevCategory = useRef("");
+
+  const category = Object.keys(CATEGORY_CONFIG).find(
+    (key) => key.toLowerCase() === rawCategory?.toLowerCase()
+  ) || rawCategory;
 
   const handleSort = () => {
     setSortOrder(sortOrder === "newest" ? "oldest" : "newest");
     setPage(1);
   };
 
-  const category = Object.keys(CATEGORY_CONFIG).find(
-    (key) => key.toLowerCase() === rawCategory?.toLowerCase()
-  ) || rawCategory;
+  const STORAGE_KEY = `page:${location.pathname}`;
+
+  const [page, setPage] = useState(() => {
+    const saved = parseInt(sessionStorage.getItem(STORAGE_KEY) || "1", 10);
+    return saved > 0 ? saved : 1;
+  });
 
   const config = CATEGORY_CONFIG[category];
+
+  const pageRef = useRef(page);
+  pageRef.current = page;
 
   const filtered = useMemo(() => {
     if (!CATEGORY_CONFIG[category]) return [];
@@ -91,10 +93,21 @@ function CategoryPage() {
   }, [news, category]);
 
   useEffect(() => {
-    if (prevCategory.current && prevCategory.current !== category) {
-      setPage(1);
+    const prev = prevCategory.current;
+    if (prev && prev !== category) {
+      sessionStorage.setItem(`page:/categories/${encodeURIComponent(prev)}`, String(pageRef.current));
+      const saved = parseInt(sessionStorage.getItem(`page:/categories/${encodeURIComponent(category)}`) || "1", 10);
+      setPage(saved > 0 ? saved : 1);
     }
     prevCategory.current = category;
+  }, [category]);
+
+  useEffect(() => {
+    return () => {
+      if (category) {
+        sessionStorage.setItem(`page:/categories/${encodeURIComponent(category)}`, String(pageRef.current));
+      }
+    };
   }, [category]);
 
   const items = useMemo(() => {
@@ -139,7 +152,6 @@ function CategoryPage() {
         </div>
       </div>
       <div className="section-header-row">
-        <div></div>
         <button
           className="sort-toggle"
           onClick={handleSort}

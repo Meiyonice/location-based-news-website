@@ -1,36 +1,28 @@
 import { WiDaySunny, WiCloud, WiRain, WiThunderstorm } from "react-icons/wi";
 import { titleCase } from "../../utils/format";
 
-function WeatherCard({ weather, location }) {
-  function getWeatherIcon(code) {
-    if (code >= 95) return <WiThunderstorm />;
-    if (code >= 80) return <WiRain />;
-    if (code >= 71) return <WiRain />;
-    if (code >= 61) return <WiRain />;
-    if (code >= 51) return <WiRain />;
-    if (code >= 41) return <WiCloud />;
-    if (code >= 31) return <WiCloud />;
-    if (code >= 21) return <WiCloud />;
-    if (code >= 11) return <WiCloud />;
-    if (code >= 4) return <WiCloud />;
-    if (code >= 1) return <WiCloud />;
-    return <WiDaySunny />;
-  }
+const WEATHER_MAP = [
+  { min: 95, icon: WiThunderstorm, text: "Stormy" },
+  { min: 80, icon: WiRain, text: "Rain Showers" },
+  { min: 71, icon: WiRain, text: "Snowy" },
+  { min: 61, icon: WiRain, text: "Rainy" },
+  { min: 51, icon: WiRain, text: "Drizzling" },
+  { min: 41, icon: WiCloud, text: "Foggy" },
+  { min: 31, icon: WiCloud, text: "Hazy" },
+  { min: 21, icon: WiCloud, text: "Foggy" },
+  { min: 11, icon: WiCloud, text: "Foggy" },
+  { min: 4, icon: WiCloud, text: "Hazy" },
+  { min: 1, icon: WiCloud, text: "Cloudy" },
+];
 
-  function getWeatherText(code) {
-    if (code >= 95) return "Stormy";
-    if (code >= 80) return "Rain Showers";
-    if (code >= 71) return "Snowy";
-    if (code >= 61) return "Rainy";
-    if (code >= 51) return "Drizzling";
-    if (code >= 41) return "Foggy";
-    if (code >= 31) return "Hazy";
-    if (code >= 21) return "Foggy";
-    if (code >= 11) return "Foggy";
-    if (code >= 4) return "Hazy";
-    if (code >= 1) return "Cloudy";
-    return "Clear Sky";
-  }
+function getWeather(code) {
+  const entry = WEATHER_MAP.find((e) => code >= e.min);
+  return entry || { icon: WiDaySunny, text: "Clear Sky" };
+}
+
+function WeatherCard({ weather, location }) {
+  const weatherInfo = weather ? getWeather(weather.weathercode) : null;
+  const WeatherIcon = weatherInfo?.icon;
 
   return (
     <div className="weather-card">
@@ -39,12 +31,12 @@ function WeatherCard({ weather, location }) {
           <h3>{titleCase(location)}</h3>
 
           <p className="weather-status">
-            {weather ? getWeatherText(weather.weathercode) : "Loading..."}
+            {weatherInfo ? weatherInfo.text : "Loading..."}
           </p>
         </div>
 
         <div className="weather-icon">
-          {weather ? getWeatherIcon(weather.weathercode) : <WiCloud />}
+          {WeatherIcon ? <WeatherIcon /> : <WiCloud />}
         </div>
       </div>
 

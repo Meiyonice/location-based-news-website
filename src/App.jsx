@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchNewsByLocation, clearApiAlert, selectArticles } from "./store/slices/newsSlice";
+import { fetchNewsByLocation, setCurrentPage, clearApiAlert, selectArticles } from "./store/slices/newsSlice";
 import { fetchWeatherForLocation } from "./store/slices/weatherSlice";
 import {
   setCoordinates, setCountryCode,
@@ -95,6 +95,7 @@ function App() {
   }, [locationVersion, dispatch]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const prevPageRef = useRef(currentPage);
+  const prevPathRef = useRef(location.pathname);
   const countryCode = useSelector(selectCountryCode);
 
   useEffect(() => {
@@ -103,6 +104,27 @@ function App() {
     const searchText = (locationData && locationData.name) ? locationData.name : currentLocation;
     dispatch(fetchNewsByLocation({ location: searchText, page: currentPage, country: countryCode }));
   }, [currentPage, currentLocation, locationData, countryCode, dispatch]);
+
+  useEffect(() => {
+    const prevPath = prevPathRef.current;
+    const newPath = location.pathname;
+    if (prevPath === newPath) return;
+
+    if (prevPath === "/") {
+      sessionStorage.setItem("page:/", String(currentPage));
+    }
+
+    prevPathRef.current = newPath;
+
+    if (newPath === "/") {
+      const saved = parseInt(sessionStorage.getItem("page:/") || "1", 10);
+      if (saved !== currentPage) {
+        dispatch(setCurrentPage(saved));
+      }
+    } else if (currentPage !== 1) {
+      dispatch(setCurrentPage(1));
+    }
+  }, [location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>

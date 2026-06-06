@@ -9,7 +9,7 @@ import './styles/components.css';
 import './styles/dark.css';
 import './styles/responsive.css';
 import App from './App';
-import 'leaflet/dist/leaflet.css'
+import 'leaflet/dist/leaflet.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 

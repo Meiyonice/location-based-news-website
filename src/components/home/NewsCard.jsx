@@ -1,13 +1,15 @@
 import { useDispatch, useSelector } from "react-redux";
 import { addFavorite, removeFavorite } from "../../store/slices/favoritesSlice";
 import { FaBookmark } from "react-icons/fa";
-import { getDisplayCategory } from "../../utils/categoryFilter";
+import { getDisplayCategories } from "../../utils/categoryFilter";
 
 function NewsCard({ item, pageCategory }) {
   const dispatch = useDispatch();
   const favoriteItems = useSelector((state) => state.favorites.items);
   const itemUrl = item.url || item.link || item.title;
   const isFavorited = favoriteItems.some((fav) => fav.url === itemUrl || fav.title === item.title);
+  const displayCategories = getDisplayCategories(item);
+  const primaryCategory = pageCategory || displayCategories[0];
 
   const toggleFavorite = (e) => {
     e.stopPropagation();
@@ -33,7 +35,15 @@ function NewsCard({ item, pageCategory }) {
       />
 
       <div className="news-content">
-        <span className="news-tag">{pageCategory || getDisplayCategory(item)}</span>
+        <div className="news-tags">
+          <span className="news-tag news-tag-primary">{primaryCategory}</span>
+          {displayCategories
+            .filter((c) => c !== primaryCategory)
+            .slice(0, 2)
+            .map((cat) => (
+              <span key={cat} className="news-tag news-tag-secondary">{cat}</span>
+            ))}
+        </div>
 
         <h3>{item.title}</h3>
 

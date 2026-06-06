@@ -132,6 +132,8 @@ const CATEGORY_KEYWORDS = {
     "wellness", "mental health", "meditation", "mindfulness",
     "home", "garden", "decor", "interior", "renovation", "diy",
     "pets", "pet", "dog", "cat", "animal", "veterinary",
+    "mental", "cancer", "virus", "epidemic", "pandemic", "obesity",
+    "suicide", "addiction", "allergy", "surgery",
   ],
   More: [
     "technology", "tech", "digital", "software", "hardware", "app", "mobile",
@@ -153,6 +155,11 @@ const CATEGORY_KEYWORDS = {
     "nft", "metaverse", "quantum",
     "weather", "forecast", "earthquake", "volcano", "tsunami",
     "hurricane", "typhoon", "tornado", "flood", "wildfire",
+    "cyber attack", "ransomware", "launch", "spacex",
+    "nuclear", "energy", "mining", "infrastructure",
+    "battery", "semiconductor", "chip", "5g", "blockchain",
+    "podcast", "streaming", "broadband", "electricity",
+    "drought", "heatwave", "wildfire", "landslide", "avalanche",
   ],
 };
 
@@ -165,6 +172,11 @@ const API_CATEGORY_MAP = {
   domestic: "Nation",
   world: "Nation",
   top: "Nation",
+  war: "Nation",
+  conflict: "Nation",
+  military: "Nation",
+  defence: "Nation",
+  defense: "Nation",
   sports: "Sports",
   sport: "Sports",
   crime: "Crime",
@@ -200,6 +212,15 @@ const API_CATEGORY_MAP = {
   weather: "More",
   general: "More",
   other: "More",
+  media: "More",
+  obituary: "More",
+  noticias: "Nation",
+  deportes: "Sports",
+  entretenimiento: "Entertainment",
+  negocios: "Business",
+  salud: "Lifestyle",
+  ciencia: "More",
+  tecnologia: "More",
 };
 
 const CATEGORY_ORDER = ["Nation", "Community", "Crime", "Education", "Sports", "Entertainment", "Business", "Lifestyle"];
@@ -260,7 +281,12 @@ function getBestCategory(item) {
     }
   }
 
-  if (bestScore >= 3) return bestCat;
+  if (bestScore >= 3) {
+    const secondScore = [...CATEGORY_ORDER]
+      .filter((c) => c !== bestCat)
+      .reduce((max, c) => Math.max(max, getKeywordScore(item, c)), 0);
+    if (bestScore - secondScore >= 2) return bestCat;
+  }
 
   return "More";
 }
@@ -309,4 +335,31 @@ export function getDisplayCategory(item) {
   }
 
   return getBestCategory(item);
+}
+
+export function getDisplayCategories(item) {
+  if (!item || typeof item !== "object") return ["More"];
+
+  const result = new Set();
+
+  const raw = getItemCategories(item);
+  for (const term of raw) {
+    for (const part of term.split(",").map((p) => p.trim())) {
+      const mapped = API_CATEGORY_MAP[part];
+      if (mapped) result.add(mapped);
+    }
+  }
+
+  for (const cat of CATEGORY_ORDER) {
+    if (getKeywordScore(item, cat) >= 3) result.add(cat);
+  }
+
+  const filtered = Array.from(result).filter((c) => c !== "More");
+
+  if (filtered.length > 0) {
+    filtered.sort((a, b) => CATEGORY_ORDER.indexOf(a) - CATEGORY_ORDER.indexOf(b));
+    return filtered;
+  }
+
+  return ["More"];
 }

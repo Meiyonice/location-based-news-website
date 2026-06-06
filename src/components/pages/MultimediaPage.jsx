@@ -3,7 +3,6 @@ import { useSelector } from "react-redux";
 import { FaExternalLinkAlt, FaImage, FaPlay, FaYoutube, FaPhotoVideo, FaMicrophone, FaHeadphones } from "react-icons/fa";
 import { FaArrowUpWideShort, FaArrowDownWideShort } from "react-icons/fa6";
 import { selectLocation } from "../../store/slices/appSlice";
-import { useArticleReader } from "../../hooks/useArticleReader";
 import Pagination from "../home/Pagination";
 
 const VIDEO_PATTERNS = [
@@ -42,8 +41,6 @@ function MultimediaPage() {
   const [page, setPage] = useState(1);
   const [mediaFilter, setMediaFilter] = useState("all");
   const pageSize = 9;
-
-  useArticleReader(Array.isArray(news) ? news : []);
 
   const handleSort = () => {
     setSortOrder(sortOrder === "newest" ? "oldest" : "newest");
@@ -141,7 +138,6 @@ function MultimediaPage() {
       </div>
 
       <div className="section-header-row">
-        <div></div>
         <button
           className="sort-toggle"
           onClick={handleSort}
