@@ -134,33 +134,7 @@ const CATEGORY_KEYWORDS = {
     "pets", "pet", "dog", "cat", "animal", "veterinary",
     "mental", "cancer", "virus", "epidemic", "pandemic", "obesity",
     "suicide", "addiction", "allergy", "surgery",
-  ],
-  More: [
-    "technology", "tech", "digital", "software", "hardware", "app", "mobile",
-    "computer", "computing", "internet", "online", "website", "platform",
-    "artificial intelligence", "ai", "machine learning", "deep learning",
-    "data", "big data", "database", "cloud", "server", "cybersecurity",
-    "hacker", "hacking", "encryption", "programming", "coding",
-    "innovation", "invention", "patent", "algorithm",
-    "science", "scientific", "scientist", "discovery", "experiment",
-    "physics", "chemistry", "biology", "genetics", "dna", "space",
-    "nasa", "astronomy", "telescope", "satellite", "rocket",
-    "climate", "climate change", "global warming", "environment",
-    "environmental", "pollution", "conservation", "biodiversity",
-    "renewable", "solar", "wind energy", "fossil fuel", "emission",
-    "sustainable", "sustainability", "organic",
-    "agriculture", "farming", "farmer", "fishery", "aquaculture",
-    "robot", "robotics", "drone", "automation", "self-driving",
-    "electric vehicle", "ev", "virtual reality", "vr", "augmented reality", "ar",
-    "nft", "metaverse", "quantum",
-    "weather", "forecast", "earthquake", "volcano", "tsunami",
-    "hurricane", "typhoon", "tornado", "flood", "wildfire",
-    "cyber attack", "ransomware", "launch", "spacex",
-    "nuclear", "energy", "mining", "infrastructure",
-    "battery", "semiconductor", "chip", "5g", "blockchain",
-    "podcast", "streaming", "broadband", "electricity",
-    "drought", "heatwave", "wildfire", "landslide", "avalanche",
-  ],
+  ]
 };
 
 const API_CATEGORY_MAP = {
@@ -201,26 +175,11 @@ const API_CATEGORY_MAP = {
   religion: "Community",
   faith: "Community",
   community: "Community",
-  technology: "More",
-  tech: "More",
-  science: "More",
-  environment: "More",
-  environmental: "More",
-  climate: "More",
-  disaster: "More",
-  accident: "More",
-  weather: "More",
-  general: "More",
-  other: "More",
-  media: "More",
-  obituary: "More",
   noticias: "Nation",
   deportes: "Sports",
   entretenimiento: "Entertainment",
   negocios: "Business",
-  salud: "Lifestyle",
-  ciencia: "More",
-  tecnologia: "More",
+  salud: "Lifestyle"
 };
 
 const CATEGORY_ORDER = ["Nation", "Community", "Crime", "Education", "Sports", "Entertainment", "Business", "Lifestyle"];
@@ -294,7 +253,7 @@ function getBestCategory(item) {
 function getApiCategory(item) {
   for (const term of getItemCategories(item)) {
     const mapped = API_CATEGORY_MAP[term];
-    if (mapped && mapped !== "More") return mapped;
+    if (mapped) return mapped;
   }
   return null;
 }
@@ -312,10 +271,7 @@ export function matchesCategory(item, selectedCategory) {
   if (selectedCategory === "All") return true;
 
   if (selectedCategory === "More") {
-    if (matchesSpecificCategory(item)) return false;
-    if (matchesByApiCategory(item, "More")) return true;
-    if (getKeywordScore(item, "More") >= 3) return true;
-    return false;
+    return !matchesSpecificCategory(item);
   }
 
   if (matchesByApiCategory(item, selectedCategory)) return true;
@@ -354,7 +310,7 @@ export function getDisplayCategories(item) {
     if (getKeywordScore(item, cat) >= 3) result.add(cat);
   }
 
-  const filtered = Array.from(result).filter((c) => c !== "More");
+  const filtered = Array.from(result);
 
   if (filtered.length > 0) {
     filtered.sort((a, b) => CATEGORY_ORDER.indexOf(a) - CATEGORY_ORDER.indexOf(b));
