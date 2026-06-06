@@ -154,20 +154,3 @@ All APIs are client-side calls with no backend proxy. The news service implement
 | NLP | Compromise (entity extraction) |
 | HTTP | Fetch API (native) + Axios (Nominatim only) |
 | Styling | CSS3 with custom properties, 5 stylesheets |
-
----
-
-## Architecture Notes
-
-- **State flow**: Location change triggers geocoding → updates Redux `app.location` → dispatches `fetchNewsByLocation` thunk → pagination cached per query in `newsApi.js`
-- **Article enrichment**: Background hook `useArticleReader` enriches articles with full text + NLP entities via CORS proxies, stored in `articleMetadata` slice
-- **Trending**: Computed client-side by extracting title keywords, scoring by frequency + article quality (image, source, description length, recency)
-- **Category classification**: Two-pass approach — first checks API-provided categories via a 58-entry mapping table, then falls back to keyword scoring against 740+ categorized terms. Primary category requires score ≥ 3 with a margin of ≥ 2 over the runner-up to reduce false positives. Articles show all matching categories as badges, sorted by category order. "More" is strictly the fallback and never shown alongside other categories.
-- **Pagination**: 9 articles per grid page. Page state is saved per route in `sessionStorage` — first visit starts at page 1, returning remembers where you left off.
-- **Topbar**: Visible on scroll-up or when the mouse nears the top; hides on scroll-down (but stays open while interacting with the search dropdown).
-
----
-
-## License
-
-MIT
